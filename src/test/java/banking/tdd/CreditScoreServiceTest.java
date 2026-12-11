@@ -1,6 +1,6 @@
-package bank.tdd;
+package banking.tdd;
 
-import bank.creditscore.CreditScoreService;
+import banking.creditscore.CreditScoreService;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
