@@ -1,4 +1,4 @@
-package bank.creditscore;
+package banking.creditscore;
 
 public class CreditScoreService {
 
