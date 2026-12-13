@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureBank | Client Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="client-dashboard.html"><span class="brand-mark small">SB</span> SecureBank</a>
+    <div class="topbar-right"><span class="user-chip">John Doe · Client</span><button class="text-btn" data-logout>Log out</button></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">CLIENT PORTAL</p><h1>Good evening, John</h1><p class="muted">Here is an overview of your account.</p></div>
+      <span class="status-pill" id="clientStatus">Verified</span>
+    </section>
+
+    <section class="summary-grid">
+      <article class="panel balance-panel">
+        <p class="muted">Available balance</p>
+        <h2 id="balance">$1,000.00</h2>
+        <p class="tiny-note">Account number · <strong>123456789</strong></p>
+      </article>
+      <article class="panel detail-panel"><p class="muted">Account holder</p><h3>John Doe</h3><p class="muted">Personal checking account</p></article>
+      <article class="panel detail-panel"><p class="muted">Account status</p><h3 id="statusText">Verified</h3><p class="muted">Your account status</p></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="section-heading"><div><h2>Account actions</h2><p class="muted">Choose an operation below.</p></div></div>
+        <div class="action-grid">
+          <button class="action-btn" data-open="deposit">＋ <span>Deposit</span></button>
+          <button class="action-btn" data-open="withdraw">－ <span>Withdraw</span></button>
+          <button class="action-btn" data-open="transfer">↗ <span>Transfer</span></button>
+          <button class="action-btn" data-open="statement">▤ <span>View statement</span></button>
+        </div>
+        <div id="actionArea" class="action-area" aria-live="polite">
+          <p class="muted">Select an action to get started.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading"><div><h2>Recent activity</h2><p class="muted">Latest account transactions.</p></div></div>
+        <div id="transactionList" class="transaction-list"><p class="muted">No transactions yet.</p></div>
+      </article>
+    </section>
+    <p class="prototype-warning">Demo interface: actions update temporary browser data only. Refreshing the page resets the demo.</p>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

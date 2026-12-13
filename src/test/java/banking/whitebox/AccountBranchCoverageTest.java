@@ -1,6 +1,6 @@
-package bank.whitebox;
+package banking.whitebox;
 
-import bank.Account;
+import banking.Account;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AccountBranchCoverageTest {
     @Test
     void placeholder() {
-        Account a = new Account(100, "Verified");
+        Account a = new Account("100",100, "Verified");
         assertTrue(a.deposit(50));
         assertEquals(150, a.getBalance(), 0.001);
     }
