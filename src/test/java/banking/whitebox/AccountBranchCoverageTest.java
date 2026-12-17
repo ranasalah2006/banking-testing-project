@@ -1,0 +1,86 @@
+
+package banking.whitebox;
+
+import banking.Account;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class AccountBranchCoverageTest {
+
+    // PART 1: DEPOSIT BRANCH COVERAGE
+
+    // WB01: Closed account - first condition is true
+    @Test
+    void testDepositClosedAccount() {
+        Account a = new Account("100", 100, "Closed");
+
+        assertFalse(a.deposit(50));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB02: Zero amount - second condition is true
+    @Test
+    void testDepositZeroAmount() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertFalse(a.deposit(0));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB03: Valid deposit - decision is false
+    @Test
+    void testDepositValidAmount() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertTrue(a.deposit(50));
+        assertEquals(150, a.getBalance(), 0.001);
+    }
+
+    // PART 2: WITHDRAW BRANCH COVERAGE
+
+    // WB04: Closed account
+    @Test
+    void testWithdrawClosedAccount() {
+        Account a = new Account("100", 100, "Closed");
+
+        assertFalse(a.withdraw(50));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB05: Suspended account
+    @Test
+    void testWithdrawSuspendedAccount() {
+        Account a = new Account("100", 100, "Suspended");
+
+        assertFalse(a.withdraw(50));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB06: Zero amount
+    @Test
+    void testWithdrawZeroAmount() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertFalse(a.withdraw(0));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB07: Amount greater than balance
+    @Test
+    void testWithdrawMoreThanBalance() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertFalse(a.withdraw(150));
+        assertEquals(100, a.getBalance(), 0.001);
+    }
+
+    // WB08: Valid withdrawal
+    @Test
+    void testWithdrawValidAmount() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertTrue(a.withdraw(50));
+        assertEquals(50, a.getBalance(), 0.001);
+    }
+}
