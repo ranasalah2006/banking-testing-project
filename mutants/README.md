@@ -8,3 +8,6 @@
 | M6 | `balance -= amount` | `balance += amount` | Increases balance during withdrawal | Valid withdrawal | Killed |
 
 **Mutation Score: 6/6 = 100%**
+
+
+bash mutants/mutants/run_mutants.sh
