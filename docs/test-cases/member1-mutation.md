@@ -1,77 +1,77 @@
 # Member 1 – Mutation Testing Report
 
-## 1. Introduction
+## 1. Objective
 
-Mutation Testing was performed to evaluate the effectiveness of the test cases written for the `Account` class.
+The objective of mutation testing is to evaluate the effectiveness of the test suite by introducing small changes (mutations) into the original source code.
 
-The main objective was to introduce small changes (mutations) into the original source code and check whether the existing tests could detect these changes.
+A mutant is considered **Killed** when at least one test detects the introduced change and fails as expected.
 
-Six mutants (M1–M6) were tested.
+## 2. Target
 
-## 2. Mutation Testing Setup
+The mutation testing was performed on the following methods in `Account.java`:
 
-- **Target class:** `Account.java`
-- **Testing framework:** JUnit 5
-- **Build tool:** Maven
-- **Mutants directory:** `mutants/mutants/`
-- **Test classes used:**
-  - `AccountBlackboxTest`
-  - `AccountBranchCoverageTest`
-  - `AccountMutationSuiteTest`
+- `deposit()`
+- `withdraw()`
 
-The original `Account.java` was backed up before testing. Each mutant temporarily replaced the original file, and the original file was restored after the mutation testing process.
+The original `Account.java` file was not permanently modified. Mutations were applied temporarily by the mutation testing script.
 
 ## 3. Mutants Description and Results
 
-| Mutant | Code Modification | Expected Behavior | Result |
-|---|---|---|---|
-| M1 | Changed deposit condition from `amount <= 0` to `amount < 0` | Zero deposit should be rejected. | KILLED |
-| M2 | Removed the Closed account check from `deposit()`. | Closed accounts should reject deposits. | KILLED |
-| M3 | Changed `balance += amount` to `balance -= amount` in `deposit()`. | Deposits should increase the balance. | KILLED |
-| M4 | Changed `amount > balance` to `amount >= balance` in `withdraw()`. | Withdrawing the exact balance should be allowed. | KILLED |
-| M5 | Removed the Suspended account check from `withdraw()`. | Suspended accounts should reject withdrawals. | KILLED |
-| M6 | Changed `balance -= amount` to `balance += amount` in `withdraw()`. | Withdrawals should decrease the balance. | KILLED |
+Six mutants (M1–M6) were introduced.
 
-## 4. Tests Responsible for Killing Mutants
+| Mutant | Mutation Description | Defect Introduced | Test Case / Input | Result |
+|---|---|---|---|---|
+| M1 | Changed `amount <= 0` to `amount < 0` | Allows a zero deposit | Deposit amount = 0 | Killed |
+| M2 | Removed the Closed account check from `deposit()` | Allows deposits into Closed accounts | Deposit into a Closed account | Killed |
+| M3 | Changed `balance += amount` to `balance -= amount` | Decreases the balance instead of increasing it | Valid deposit amount | Killed |
+| M4 | Changed `amount > balance` to `amount >= balance` | Rejects withdrawal of the exact balance | Withdraw the exact account balance | Killed |
+| M5 | Removed the Suspended account check from `withdraw()` | Allows withdrawals from Suspended accounts | Withdraw from a Suspended account | Killed |
+| M6 | Changed `balance -= amount` to `balance += amount` | Increases the balance instead of decreasing it | Valid withdrawal amount | Killed |
 
-| Mutant | Killing Test | Reason |
-|---|---|---|
-| M1 | `testZeroDeposit()` | Detects that a zero deposit is incorrectly accepted. |
-| M2 | `testDepositIntoClosedAccount()` | Detects that deposits into Closed accounts are incorrectly accepted. |
-| M3 | `testValidDepositAndWithdraw()` | Detects that deposit decreases the balance instead of increasing it. |
-| M4 | `testWithdrawExactBalance()` | Detects that withdrawing the exact balance is incorrectly rejected. |
-| M5 | `testWithdrawFromSuspendedAccount()` | Detects that withdrawals from Suspended accounts are incorrectly accepted. |
-| M6 | `testValidDepositAndWithdraw()` | Detects that withdrawal increases the balance instead of decreasing it. |
+## 4. Mutation Testing Execution
 
-## 5. Mutation Testing Results
+The mutation testing script was executed using:
 
-All six mutants were successfully killed by the test suite.
+```bash
+bash mutants/mutants/run_mutants.sh
+```
 
-- Total mutants: 6
-- Killed mutants: 6
-- Survived mutants: 0
-- Mutation score: 100%
+The script runs the following test classes:
 
-### Mutation Score Calculation
+- `AccountBlackboxTest`
+- `AccountBranchCoverageTest`
+- `AccountMutationSuiteTest`
 
-Mutation Score is calculated using:
+All six introduced mutants were successfully detected by the test suite.
+
+## 5. Mutation Score
+
+The mutation score is calculated using:
 
 \[
 Mutation\ Score =
-\frac{Killed\ Mutants}{Total\ Mutants}
+\frac{Killed\ Mutants}{Total\ Mutants - Equivalent\ Mutants}
 \times 100
 \]
 
+In this project:
+
+- Total Mutants = 6
+- Killed Mutants = 6
+- Equivalent Mutants = 0
+
 \[
-= \frac{6}{6} \times 100 = 100\%
+Mutation\ Score = \frac{6}{6} \times 100 = 100\%
 \]
+
+**Final Mutation Score: 100%**
 
 ## 6. Conclusion
 
-The mutation testing results show that all six introduced code mutations were detected by the existing test cases.
+The test suite successfully detected all six introduced mutants.
 
-This indicates that the tests are effective at detecting incorrect behavior in the deposit and withdrawal operations of the `Account` class.
+This indicates that the tests are effective at detecting the specific faults introduced in the `deposit()` and `withdraw()` methods.
 
-The original production code was restored after testing and was not permanently modified.
+After the mutation testing process, the original `Account.java` file was restored. No permanent changes were made to the production source code.
 
-**Final Result: 6 out of 6 mutants killed (100% Mutation Score).**
+**Note:** The 100% mutation score applies only to the six mutants introduced in this experiment. It does not mean that the entire application is free of defects.
