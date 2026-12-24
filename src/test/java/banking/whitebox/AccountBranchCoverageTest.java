@@ -12,7 +12,7 @@ class AccountBranchCoverageTest {
     // PART 1: DEPOSIT BRANCH COVERAGE
     // ==========================================
 
-    // WB01: Closed account - first condition is true
+    // WB01: Closed account
     @Test
     void testDepositClosedAccount() {
         Account a = new Account("100", 100, "Closed");
@@ -21,7 +21,7 @@ class AccountBranchCoverageTest {
         assertEquals(100, a.getBalance(), 0.001);
     }
 
-    // WB02: Zero amount - amount condition is true
+    // WB02: Zero amount
     @Test
     void testDepositZeroAmount() {
         Account a = new Account("100", 100, "Verified");
@@ -39,7 +39,7 @@ class AccountBranchCoverageTest {
         assertEquals(100, a.getBalance(), 0.001);
     }
 
-    // WB04: Valid deposit - decision is false
+    // WB04: Valid deposit
     @Test
     void testDepositValidAmount() {
         Account a = new Account("100", 100, "Verified");
@@ -104,5 +104,15 @@ class AccountBranchCoverageTest {
 
         assertTrue(a.withdraw(50));
         assertEquals(50, a.getBalance(), 0.001);
+    }
+
+    // WB11: Withdraw exact balance
+    // Detects mutation: amount > balance changed to amount >= balance
+    @Test
+    void testWithdrawExactBalance() {
+        Account a = new Account("100", 100, "Verified");
+
+        assertTrue(a.withdraw(100));
+        assertEquals(0, a.getBalance(), 0.001);
     }
 }
