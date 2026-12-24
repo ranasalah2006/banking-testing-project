@@ -1,19 +1,10 @@
-# Mutants (Member 1)
+| ID | Original | Mutated | Defect | Detecting Input | Result |
+|---|---|---|---|---|---|
+| M1 | `amount <= 0` | `amount < 0` | Allows zero deposits | Deposit amount = 0 | Killed |
+| M2 | Closed account check exists | Closed account check removed | Allows deposits into Closed accounts | Deposit into a Closed account | Killed |
+| M3 | `balance += amount` | `balance -= amount` | Decreases balance during deposit | Valid deposit | Killed |
+| M4 | `amount > balance` | `amount >= balance` | Rejects withdrawal of the exact balance | Withdraw exact balance | Killed |
+| M5 | Suspended account check exists | Suspended account check removed | Allows withdrawals from Suspended accounts | Withdraw from a Suspended account | Killed |
+| M6 | `balance -= amount` | `balance += amount` | Increases balance during withdrawal | Valid withdrawal | Killed |
 
-One file per mutant, each a copy of `Account.java` with ONE change.
-Never edit `src/main/java/bank/Account.java` itself.
-
-Workflow per mutant:
-1. Copy `Account.java` over with the mutant version (or use a git branch `mutant-M1`).
-2. Run `mvn test`.
-3. Record result in the kill table (Killed / Survived / Equivalent).
-4. Restore the original.
-
-| ID | Original | Mutated | Defect | Detecting input |
-|----|----------|---------|--------|-----------------|
-| M1 | `amount <= 0` | `amount < 0` | | |
-| M2 | Closed check in deposit | removed | | |
-| M3 | `balance += amount` | `balance -= amount` | | |
-| M4 | `amount > balance` | `amount >= balance` | | |
-| M5 | Suspended check in withdraw | removed | | |
-| M6 | `balance -= amount` | `balance += amount` | | |
+**Mutation Score: 6/6 = 100%**
