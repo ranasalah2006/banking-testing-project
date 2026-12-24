@@ -9,7 +9,7 @@ This section focuses on the following methods in the `Account` class:
 - `deposit()`
 - `withdraw()`
 
-The objective is to test the different decision outcomes and achieve full branch coverage.
+The objective is to test the different decision outcomes and achieve full branch coverage for the identified decisions.
 
 ## 2. Code Logic Under Test
 
@@ -110,7 +110,8 @@ flowchart TD
 | W3 | Valid status, amount = 0 | Rejected | WB07 |
 | W4 | Valid status, amount < 0 | Rejected | WB08 |
 | W5 | Valid status, amount > balance | Rejected | WB09 |
-| W6 | Valid status, amount <= balance and positive | Accepted | WB10 |
+| W6 | Valid status, positive amount less than balance | Accepted | WB10 |
+| W7 | Valid status, amount exactly equals balance | Accepted | WB11 |
 
 ## 5. Branch Coverage Analysis
 
@@ -127,10 +128,10 @@ Branch coverage measures whether every decision outcome (True and False) has bee
 
 | Decision | True Branch Test | False Branch Test |
 |---|---|---|
-| Status is Closed | WB05 | WB06, WB07, WB08, WB09, WB10 |
-| Status is Suspended | WB06 | WB07, WB08, WB09, WB10 |
-| Amount <= 0 | WB07, WB08 | WB09, WB10 |
-| Amount > balance | WB09 | WB10 |
+| Status is Closed | WB05 | WB06, WB07, WB08, WB09, WB10, WB11 |
+| Status is Suspended | WB06 | WB07, WB08, WB09, WB10, WB11 |
+| Amount <= 0 | WB07, WB08 | WB09, WB10, WB11 |
+| Amount > balance | WB09 | WB10, WB11 |
 
 The tests exercise both outcomes of each listed decision.
 
@@ -148,20 +149,19 @@ The tests exercise both outcomes of each listed decision.
 | WB08 | `testWithdrawNegativeAmount()` | Verified, withdraw -50 | Rejected |
 | WB09 | `testWithdrawMoreThanBalance()` | Balance 100, withdraw 150 | Rejected |
 | WB10 | `testWithdrawValidAmount()` | Balance 100, withdraw 50 | Accepted |
+| WB11 | `testWithdrawExactBalance()` | Balance 100, withdraw 100 | Accepted |
 
 ## 7. Test Execution Results
 
-The JUnit test class `AccountBranchCoverageTest` was executed successfully.
+The JUnit test class `AccountBranchCoverageTest` contains 11 test cases.
 
 | Metric | Result |
 |---|---:|
-| Total Tests | 10 |
-| Passed | 10 |
-| Failed | 0 |
-| Execution Status | Successful |
+| Total Tests | 11 |
+| Test Cases | WB01–WB11 |
+| Execution Status | To be confirmed by the latest test run |
 
 The test design covers both outcomes of the identified decisions in `deposit()` and `withdraw()`.
-
 
 ## 8. Conclusion
 
@@ -175,8 +175,7 @@ The test suite includes:
 - Zero and negative amount validation.
 - Valid deposits and withdrawals.
 - Insufficient balance and overdraft prevention.
+- Withdrawal of the exact available balance.
 - Successful balance updates.
-
-All 10 tests passed successfully.
 
 The test design targets full branch coverage for the identified decisions in both methods.
