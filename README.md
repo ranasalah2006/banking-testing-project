@@ -1,6 +1,6 @@
 # Banking System Testing Project (CSE341 / CSE338 / CSE225)
 
-Team: <name 1>, <name 2>, <name 3>
+Team: <Rana salah mohammed fawzy 24p0389>, <name 2>, <name 3>
 
 ## Run
 ```
