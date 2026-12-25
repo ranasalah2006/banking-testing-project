@@ -3,9 +3,9 @@
 Test IDs are unique across the whole project. "Result" is the outcome of the last run.
 | Name | Technique | IDs | Count |
 |---|---|---|---|
-| Rana | Black-box | BB01-BB29 | 29 |
-| Rana | White-box | WB01-WB08 | 8 |
-| Rana | Mutation | MT01-MT09 | 9 |
+| Rana | Black-box | DEP/WTH/TRF EP and BVA IDs (BB01-BB03 are listed inside them) | 33 |
+| Rana | White-box | WB01-WB11 | 11 |
+| Rana | Mutation | MT01-MT09, mutants M1-M6 | 9 |
 | Fatema | State-based | ST01-ST17, SA01-SA11, SS01-SS02 | 30 |
 | Fatema | UI | UI01-UI24 | 24 |
 | Sarah | TDD (Client Credit Score Check) | TDD01-TDD13 | 13 |
@@ -13,68 +13,119 @@ Test IDs are unique across the whole project. "Result" is the outcome of the las
 
 ## Rana - Black-box, White-box, Mutation
 
-### Black-box (29 test cases, 29/29 passed)
+### Black-box (33 test cases, 33/33 passed)
+
+Equivalence Partitioning (EP) and Boundary Value Analysis (BVA) for deposit, withdraw and transfer. BB01, BB02 and BB03 (negative deposit, valid withdraw, overdraft) are the same tests as DEP-EP-02, WTH-EP-02 and WTH-BVA-04, so they are not counted twice.
+
+#### Deposit - Equivalence Partitioning
 
 | ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
 |---|---|---|---|---|---|---|
-| BB01 | Negative Deposit | - | Deposit = -100 | Reject | As expected | Pass |
-| BB02 | Valid Withdraw | - | Balance = 1000, Withdraw = 50 | Accept, balance = 950 | As expected | Pass |
-| BB03 | Overdraft Prevention | - | Balance = 300, Withdraw = 500 | Reject | As expected | Pass |
-| BB04 | Valid Deposit | - | Balance = 1000, Deposit = 500 | Accept, balance = 1500 | As expected | Pass |
-| BB05 | Zero Deposit | - | Deposit = 0 | Reject | As expected | Pass |
-| BB06 | Deposit to Closed Account | - | Status = Closed | Reject | As expected | Pass |
-| BB07 | Deposit to Suspended Account | - | Status = Suspended | Accept | As expected | Pass |
-| BB08 | Small Positive Deposit | - | Deposit = 0.01 | Accept | As expected | Pass |
-| BB09 | Deposit Equal to Balance | - | Deposit = 1000 | Accept | As expected | Pass |
-| BB10 | Deposit Greater than Balance | - | Deposit = 1000.01 | Accept | As expected | Pass |
-| BB11 | Valid Withdraw | - | Balance = 1000, Withdraw = 500 | Accept, balance = 500 | As expected | Pass |
-| BB12 | Zero Withdraw | - | Withdraw = 0 | Reject | As expected | Pass |
-| BB13 | Negative Withdraw | - | Withdraw = -100 | Reject | As expected | Pass |
-| BB14 | Withdraw from Closed Account | - | Status = Closed | Reject | As expected | Pass |
-| BB15 | Withdraw from Suspended Account | - | Status = Suspended | Reject | As expected | Pass |
-| BB16 | Withdraw More Than Balance | - | Balance = 1000, Withdraw = 1500 | Reject | As expected | Pass |
-| BB17 | Small Positive Withdraw | - | Withdraw = 0.01 | Accept | As expected | Pass |
-| BB18 | Withdraw Exact Balance | - | Balance = 1000, Withdraw = 1000 | Accept, balance = 0 | As expected | Pass |
-| BB19 | Withdraw Slightly Above Balance | - | Withdraw = 1000.01 | Reject | As expected | Pass |
-| BB20 | Valid Transfer | - | Transfer = 300, Limit = 500 | Accept | As expected | Pass |
-| BB21 | Transfer Exceeds Limit | - | Transfer = 600, Limit = 500 | Reject | As expected | Pass |
-| BB22 | Transfer Exceeds Balance | - | Balance = 1000, Transfer = 1200 | Reject | As expected | Pass |
-| BB23 | Transfer from Closed Account | - | Sender = Closed | Reject | As expected | Pass |
-| BB24 | Transfer from Suspended Account | - | Sender = Suspended | Reject | As expected | Pass |
-| BB25 | Transfer to Closed Account | - | Receiver = Closed | Reject | As expected | Pass |
-| BB26 | Transfer to Null Account | - | Receiver = null | Reject | As expected | Pass |
-| BB27 | Zero Transfer | - | Transfer = 0 | Reject | As expected | Pass |
-| BB28 | Negative Transfer | - | Transfer = -100 | Reject | As expected | Pass |
-| BB29 | Transfer Exactly at Limit | - | Transfer = 500, Limit = 500 | Accept | As expected | Pass |
+| DEP-EP-01 | Valid deposit | - | Positive amount, Verified account | Accepted; balance increases | As expected | Pass |
+| DEP-EP-02 | Negative deposit | - | Amount = -100 | Rejected; balance unchanged | As expected | Pass |
+| DEP-EP-03 | Zero deposit | - | Amount = 0 | Rejected; balance unchanged | As expected | Pass |
+| DEP-EP-04 | Deposit into Closed account | - | Status = Closed | Rejected | As expected | Pass |
+| DEP-EP-05 | Deposit into Suspended account | - | Status = Suspended | Accepted by current implementation | As expected | Pass |
 
-### White-box (8 test cases, 8/8 passed)
+#### Deposit - Boundary Value Analysis
 
 | ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
 |---|---|---|---|---|---|---|
-| WB01 | Deposit to Closed Account | - | Status = Closed, amount = 50 | Reject | As expected | Pass |
-| WB02 | Deposit with Zero Amount | - | Status = Verified, amount = 0 | Reject | As expected | Pass |
-| WB03 | Valid Deposit | - | Status = Verified, amount = 50 | Accept, balance = 150 | As expected | Pass |
-| WB04 | Withdraw from Closed Account | - | Status = Closed, amount = 50 | Reject | As expected | Pass |
-| WB05 | Withdraw from Suspended Account | - | Status = Suspended, amount = 50 | Reject | As expected | Pass |
-| WB06 | Withdraw with Zero Amount | - | Status = Verified, amount = 0 | Reject | As expected | Pass |
-| WB07 | Withdraw More Than Balance | - | Balance = 100, amount = 150 | Reject | As expected | Pass |
-| WB08 | Valid Withdraw | - | Balance = 100, amount = 50 | Accept, balance = 50 | As expected | Pass |
+| DEP-BVA-01 | Smallest positive amount | - | 0.01 | Accepted | As expected | Pass |
+| DEP-BVA-02 | Amount equal to current balance | - | 1000 | Accepted; balance increases | As expected | Pass |
+| DEP-BVA-03 | Amount one cent above current balance | - | 1000.01 | Accepted | As expected | Pass |
 
-### Mutation (9 test cases, 9/9 passed on the original code)
+#### Withdraw - Equivalence Partitioning
 
 | ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
 |---|---|---|---|---|---|---|
-| MT01 | Valid Deposit and Withdraw | - | Deposit 500 then Withdraw 300 | Both accepted | As expected | Pass |
-| MT02 | Zero Deposit | - | Deposit = 0 | Reject | As expected | Pass |
-| MT03 | Negative Deposit | - | Deposit = -100 | Reject | As expected | Pass |
-| MT04 | Overdraft Withdrawal | - | Balance = 1000, Withdraw = 1500 | Reject | As expected | Pass |
-| MT05 | Withdraw from Suspended Account | - | Status = Suspended | Reject | As expected | Pass |
-| MT06 | Deposit into Closed Account | - | Status = Closed | Reject | As expected | Pass |
-| MT07 | Withdraw from Closed Account | - | Status = Closed | Reject | As expected | Pass |
-| MT08 | Withdraw Exact Balance | - | Balance = 1000, Withdraw = 1000 | Accept, balance = 0 | As expected | Pass |
-| MT09 | Balance After Multiple Operations | - | Deposit 200, Withdraw 300, then Withdraw 1000 | Final balance = 900 | As expected | Pass |
+| WTH-EP-01 | Valid withdrawal | - | Positive amount within balance | Accepted | As expected | Pass |
+| WTH-EP-02 | Additional valid withdrawal case | - | Valid amount within balance | Accepted | As expected | Pass |
+| WTH-EP-03 | Zero withdrawal | - | 0 | Rejected | As expected | Pass |
+| WTH-EP-04 | Negative withdrawal | - | -100 | Rejected | As expected | Pass |
+| WTH-EP-05 | Withdrawal from Closed account | - | Status = Closed | Rejected | As expected | Pass |
+| WTH-EP-06 | Withdrawal from Suspended account | - | Status = Suspended | Rejected | As expected | Pass |
+| WTH-EP-07 | Withdrawal greater than balance | - | Amount > current balance | Rejected; balance unchanged | As expected | Pass |
 
-Mutation testing result: all 6 mutants (M1 to M6) were manually killed, a manual mutation score of 100%.
+#### Withdraw - Boundary Value Analysis
+
+| ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|---|
+| WTH-BVA-01 | Small positive withdrawal | - | 0.01 | Accepted if balance is sufficient | As expected | Pass |
+| WTH-BVA-02 | Withdrawal equal to balance | - | 1000 from balance 1000 | Accepted; balance becomes zero | As expected | Pass |
+| WTH-BVA-03 | One cent above balance | - | 1000.01 from balance 1000 | Rejected | As expected | Pass |
+| WTH-BVA-04 | Overdraft prevention | - | 500 from balance 300 | Rejected; balance unchanged | As expected | Pass |
+
+#### Transfer - Equivalence Partitioning
+
+| ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|---|
+| TRF-EP-01 | Valid transfer | - | Within sender balance and transfer limit | Accepted | As expected | Pass |
+| TRF-EP-02 | Exceeds transfer limit | - | Amount > transfer limit | Rejected | As expected | Pass |
+| TRF-EP-03 | Exceeds sender balance | - | Amount > sender balance | Rejected | As expected | Pass |
+| TRF-EP-04 | From Closed sender | - | Sender status = Closed | Rejected | As expected | Pass |
+| TRF-EP-05 | From Suspended sender | - | Sender status = Suspended | Rejected | As expected | Pass |
+| TRF-EP-06 | To Closed receiver | - | Receiver status = Closed | Rejected | As expected | Pass |
+| TRF-EP-07 | Null receiver | - | Receiver = null | Rejected | As expected | Pass |
+| TRF-EP-08 | Zero transfer | - | Amount = 0 | Rejected | As expected | Pass |
+| TRF-EP-09 | Negative transfer | - | Amount = -100 | Rejected | As expected | Pass |
+
+#### Transfer - Boundary Value Analysis
+
+| ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|---|
+| TRF-BVA-01 | Just below transfer limit | - | 499.99 (limit 500) | Accepted if balance is sufficient | As expected | Pass |
+| TRF-BVA-02 | Exactly at transfer limit | - | 500 | Accepted if balance is sufficient | As expected | Pass |
+| TRF-BVA-03 | Just above transfer limit | - | 500.01 | Rejected | As expected | Pass |
+| TRF-BVA-04 | Small positive transfer | - | 0.01 | Accepted if all conditions are satisfied | As expected | Pass |
+| TRF-BVA-05 | Transfer equal to sender balance | - | 1000 with sufficient limit | Accepted | As expected | Pass |
+
+Note: deposit into a Suspended account (DEP-EP-05) is accepted by the current implementation. This is recorded as implemented.
+
+### White-box (11 test cases, WB01-WB11)
+
+Tests for both outcomes of each decision in Account.deposit() and Account.withdraw().
+
+| ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|---|
+| WB01 | testDepositClosedAccount | Closed | deposit 50 | Rejected; balance unchanged | As expected | Pass |
+| WB02 | testDepositZeroAmount | Verified | deposit 0 | Rejected; balance unchanged | As expected | Pass |
+| WB03 | testDepositNegativeAmount | Verified | deposit -50 | Rejected; balance unchanged | As expected | Pass |
+| WB04 | testDepositValidAmount | Verified | deposit 50 | Accepted; balance increases to 150 | As expected | Pass |
+| WB05 | testWithdrawClosedAccount | Closed | withdraw 50 | Rejected; balance unchanged | As expected | Pass |
+| WB06 | testWithdrawSuspendedAccount | Suspended | withdraw 50 | Rejected; balance unchanged | As expected | Pass |
+| WB07 | testWithdrawZeroAmount | Verified | withdraw 0 | Rejected; balance unchanged | As expected | Pass |
+| WB08 | testWithdrawNegativeAmount | Verified | withdraw -50 | Rejected; balance unchanged | As expected | Pass |
+| WB09 | testWithdrawMoreThanBalance | Balance 100 | withdraw 150 | Rejected; balance unchanged | As expected | Pass |
+| WB10 | testWithdrawValidAmount | Balance 100 | withdraw 50 | Accepted; balance becomes 50 | As expected | Pass |
+| WB11 | testWithdrawExactBalance | Balance 100 | withdraw 100 | Accepted; balance becomes 0 | As expected | Pass |
+
+### Mutation (9 test cases, MT01-MT09)
+
+| ID | Description | Precondition | Input | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|---|---|
+| MT01 | testValidDepositAndWithdraw | - | Valid deposit followed by valid withdrawal; checks resulting balances | Test passes on the original code | As expected | Pass |
+| MT02 | testZeroDeposit | - | Zero deposit must be rejected and balance unchanged | Test passes on the original code | As expected | Pass |
+| MT03 | testNegativeDeposit | - | Negative deposit must be rejected and balance unchanged | Test passes on the original code | As expected | Pass |
+| MT04 | testOverdraftWithdrawal | - | Withdrawal above balance must be rejected | Test passes on the original code | As expected | Pass |
+| MT05 | testWithdrawFromSuspendedAccount | - | Suspended account withdrawal must be rejected | Test passes on the original code | As expected | Pass |
+| MT06 | testDepositIntoClosedAccount | - | Deposit into Closed account must be rejected | Test passes on the original code | As expected | Pass |
+| MT07 | testWithdrawFromClosedAccount | - | Withdrawal from Closed account must be rejected | Test passes on the original code | As expected | Pass |
+| MT08 | testWithdrawExactBalance | - | Withdrawal equal to balance must succeed | Test passes on the original code | As expected | Pass |
+| MT09 | testBalanceAfterEachOperation | - | Checks balances after multiple successful and rejected operations | Test passes on the original code | As expected | Pass |
+
+#### Mutants (M1-M6)
+
+| Mutant | Mutation | Defect introduced | Detecting input | Killing test(s) | Result |
+|---|---|---|---|---|---|
+| M1 | Change amount <= 0 to amount < 0 in deposit | A zero deposit may be accepted | Deposit amount = 0 | MT02 – testZeroDeposit() | Killed |
+| M2 | Remove the Closed-account check from deposit | A deposit into a Closed account may succeed | Closed account; deposit 100 | MT06 – testDepositIntoClosedAccount() | Killed |
+| M3 | Change balance += amount to balance -= amount | A valid deposit decreases the balance | Verified account; valid positive deposit | MT01 / MT09 – valid deposit and balance assertions | Killed |
+| M4 | Change amount > balance to amount >= balance | Withdrawal of the exact balance is rejected | Withdraw amount exactly equal to balance | MT08 – testWithdrawExactBalance() | Killed |
+| M5 | Remove the Suspended-account check from withdraw | A Suspended account may withdraw money | Suspended account; withdraw 100 | MT05 – testWithdrawFromSuspendedAccount() | Killed |
+| M6 | Change balance -= amount to balance += amount | A valid withdrawal increases the balance | Verified account; valid positive withdrawal | MT01 / MT09 – valid withdrawal and balance assertions | Killed |
+
+Mutation score: 6 of 6 mutants killed, 0 survived = 100%.
 
 ## Fatema - State-based and UI
 
